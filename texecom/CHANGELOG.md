@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.14
+
+- The alarm sensor of a zone now says what kind of alarm it is: `Fire` for fire zones and
+  `Intruder` for intruder zones, instead of `Problem`. Other zone types are unchanged.
+  Norwegian is included (`Brann`, `Innbrudd`).
+- Fixed: `Battery charging current` was unknown with `use_connect` off. It is now read
+  from the panel's memory in that case.
+
 ## 1.0.12
 
 - New option `panel_model`: `premier_elite_88` reads everything from the panel's memory
