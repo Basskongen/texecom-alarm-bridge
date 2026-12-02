@@ -61,8 +61,10 @@ and the keypad display are read the same way on every model that answers. This i
 confirmed on a Premier Elite 88 and a Premier Elite 64; the log line "memory addresses
 from the panel's pointer table" at start shows what the panel answered.
 
-On models other than the Premier Elite 88 the event log and setting the clock go through
-the panel's Connect commands, so keep `use_connect` on there.
+Zone names and the event log are stored differently on each model. The app knows the
+Premier Elite 88 and the Premier Elite 64 and reads them from memory there, with or
+without `use_connect`. On other models they come from the panel's Connect commands, so
+keep `use_connect` on there.
 
 If the panel does not answer, the log says "no memory map for this model": area status,
 the display and the clock then come from Connect, and outputs, battery/mains faults and

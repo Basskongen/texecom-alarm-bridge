@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.16
+
+- Premier Elite 64: the event log is read from the panel's memory (500 events), so earlier
+  events are there after a restart, and zone names, areas and wiring are read from memory
+  when `use_connect` is off. The app works on this model without Connect.
+- `Sync panel clock` writes the clock where the panel itself says it keeps it, the way
+  the manufacturer's PC software does. This works on any model that answers, also with
+  `use_connect` off.
+
 ## 1.0.15
 
 - The app now asks the panel where it keeps its live data (a table of addresses the panel
@@ -10,7 +19,7 @@
 - The keypad card shows the display at once on those models: the app no longer has to
   search for it after every start.
 - On models other than the Premier Elite 88 the event log and setting the clock still go
-  through Connect, so keep `use_connect` on there.
+  through Connect, so keep `use_connect` on there (changed in 1.0.16).
 - If a panel has no such table the app works as in 1.0.14.
 
 ## 1.0.14
