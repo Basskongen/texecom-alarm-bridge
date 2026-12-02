@@ -48,7 +48,7 @@ removed zones in the background.
 | `show_digi_outputs` | optional | `false` | Show the digi (communicator) outputs (default: on) |
 | `show_control_timers` | optional | `true` | Show the control timers (default: off) |
 | `use_connect` | optional | `false` | Connect enabled = faster communication with the panel (default: on) |
-| `panel_model` | optional | `premier_elite_88` | `auto` (by the model the panel reports), `premier_elite_88` (read everything from memory: outputs, faults, keypad LEDs) or `other` (Connect for area status, display and clock). Default: auto |
+| `panel_model` | optional | `premier_elite_88` | `auto` (ask the panel where its data is), `premier_elite_88` (fixed Premier Elite 88 addresses) or `other` (Connect for area status, display and clock). Default: auto |
 | `find_panel` | optional | `false` | If the panel does not answer on `host`, the app looks for it on the local network (default: on) |
 | `poll_interval` | optional | `10` | Seconds between status reads (default: 5) |
 | `read_only` | optional | `true` | Refuse everything that changes the panel (default: off) |
@@ -56,12 +56,19 @@ removed zones in the background.
 
 ### Panel models
 
-The memory addresses the app reads were mapped on a Premier Elite 88. On other models
-(the Premier Elite 64, for example) the app takes area status, the keypad display and
-the clock from the panel's Connect commands instead, so `use_connect` must stay on
-there. Outputs, battery/mains faults and the keypad LEDs are not available on those
-models yet; the log line "no memory map for this model" at start says when this applies.
-The option `panel_model` overrides what the panel reports.
+The app asks the panel where it keeps its live data, so zones, areas, outputs, faults
+and the keypad display are read the same way on every model that answers. This is
+confirmed on a Premier Elite 88 and a Premier Elite 64; the log line "memory addresses
+from the panel's pointer table" at start shows what the panel answered.
+
+On models other than the Premier Elite 88 the event log and setting the clock go through
+the panel's Connect commands, so keep `use_connect` on there.
+
+If the panel does not answer, the log says "no memory map for this model": area status,
+the display and the clock then come from Connect, and outputs, battery/mains faults and
+the keypad LEDs are not available. The option `panel_model` overrides the automatic
+choice: `premier_elite_88` uses the fixed Premier Elite 88 addresses and `other` uses
+Connect only.
 
 ### Keep the UDL passcode in secrets.yaml (optional)
 

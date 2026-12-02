@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.15
+
+- The app now asks the panel where it keeps its live data (a table of addresses the panel
+  itself holds) instead of using addresses that only fit the Premier Elite 88. Outputs,
+  battery/mains faults, engineer on site, the keypad display with its LEDs and the area
+  status are read from memory on other models too. Confirmed on a Premier Elite 64
+  (V5.00.03); the Premier Elite 88 reads the same addresses as before.
+- The keypad card shows the display at once on those models: the app no longer has to
+  search for it after every start.
+- On models other than the Premier Elite 88 the event log and setting the clock still go
+  through Connect, so keep `use_connect` on there.
+- If a panel has no such table the app works as in 1.0.14.
+
 ## 1.0.14
 
 - The alarm sensor of a zone now says what kind of alarm it is: `Fire` for fire zones and
